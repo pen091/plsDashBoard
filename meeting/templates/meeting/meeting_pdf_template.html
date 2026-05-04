@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        @page {
+            size: a4 portrait;
+            margin: 2cm;
+        }
+        body {
+            font-family: Helvetica, Arial, sans-serif;
+            color: #333;
+        }
+        .header {
+            border-bottom: 2px solid #4f46e5;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .company-name {
+            font-size: 24pt;
+            font-weight: bold;
+            color: #1e1b4b;
+        }
+        .meeting-title {
+            font-size: 18pt;
+            margin-top: 10px;
+        }
+        .section-title {
+            font-size: 14pt;
+            font-weight: bold;
+            color: #4f46e5;
+            background-color: #f3f4f6;
+            padding: 5px;
+            margin-top: 20px;
+        }
+        .content {
+            font-size: 11pt;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="company-name">Prime Layer Solutions</div>
+        <div class="meeting-title">{{ meeting.title }}</div>
+    </div>
+
+    <div class="meta">
+        <strong>Date:</strong> {{ meeting.date|date:"F d, Y" }} <br>
+        <strong>Secretary:</strong> {{ meeting.secretary_name }}
+    </div>
+
+    <div class="section-title">Discussions</div>
+    <div class="content">{{ meeting.discussions|linebreaks }}</div>
+
+    <div class="section-title">Key Ideas</div>
+    <div class="content">{{ meeting.ideas|linebreaks }}</div>
+
+    <div class="section-title">Solutions</div>
+    <div class="content">{{ meeting.solutions|linebreaks }}</div>
+</body>
+</html>
